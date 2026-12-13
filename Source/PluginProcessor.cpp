@@ -371,7 +371,7 @@ void OscilloGrainAudioProcessor::loadPresetByIndex(int combinedIndex) {
 }
 
 juce::String OscilloGrainAudioProcessor::getActivePresetDisplayName() const {
-    juce::String base = getProgramName(activePresetIndex);
+juce::String base = const_cast<OscilloGrainAudioProcessor*>(this)->getProgramName(activePresetIndex);
     auto cur = readCurrentParams();
     bool modified = std::fabs(cur.grainMs - lastLoadedParams.grainMs) > 1.5f
                  || std::fabs(cur.feedback - lastLoadedParams.feedback) > 1.0f
