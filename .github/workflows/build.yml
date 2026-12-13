@@ -10,9 +10,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Configure CMake
-        run: cmake -B build -G "Visual Studio 17 2022" -A x64
+        run: cmake -B build -A x64
       - name: Build VST3 & Standalone (Release)
-        run: cmake --build build --config Release --target OscilloGrain_VST3 OscilloGrain_Standalone -j
+        run: cmake --build build --config Release --target OscilloGrain_VST3 OscilloGrain_Standalone --parallel
       - name: Upload Windows VST3 Artifact
         uses: actions/upload-artifact@v4
         with:
@@ -26,14 +26,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Configure CMake
-        run: cmake -B build -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
       - name: Build VST3, AU & Standalone (Release)
-        run: cmake --build build --config Release --target OscilloGrain_VST3 OscilloGrain_AU OscilloGrain_Standalone -j
+        run: cmake --build build --config Release --target OscilloGrain_VST3 OscilloGrain_AU OscilloGrain_Standalone --parallel
       - name: Upload macOS VST3 & AU Artifact
         uses: actions/upload-artifact@v4
         with:
           name: OSCILLO-GRAIN-macOS-VST3-AU
           path: |
-            build/OscilloGrain_artefacts/Release/VST3/OSCILLO-GRAIN.vst3
-            build/OscilloGrain_artefacts/Release/AU/OSCILLO-GRAIN.component
-            build/OscilloGrain_artefacts/Release/Standalone/OSCILLO-GRAIN.app
+            build/OscilloGrain_artefacts/**/VST3/OSCILLO-GRAIN.vst3
+            build/OscilloGrain_artefacts/**/AU/OSCILLO-GRAIN.component
+            build/OscilloGrain_artefacts/**/Standalone/OSCILLO-GRAIN.app
