@@ -8,7 +8,7 @@ include(FetchContent)
 FetchContent_Declare(
     JUCE
     GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
-    GIT_TAG 8.0.4
+    GIT_TAG 8.0.16-security
     GIT_SHALLOW TRUE
 )
 FetchContent_MakeAvailable(JUCE)
@@ -26,9 +26,9 @@ juce_add_plugin(OscilloGrain
     IS_MIDI_EFFECT FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS TRUE
     COPY_PLUGIN_AFTER_BUILD FALSE
-    PLUGIN_MANUFACTURER_CODE PMGa
-    PLUGIN_CODE OscG
-    FORMATS ${OSCILLO_FORMATS}
+    PLUGIN_MANUFACTURER_CODE Pmga
+    PLUGIN_CODE Oscg
+    FORMATS \${OSCILLO_FORMATS}
     PRODUCT_NAME "OSCILLO-GRAIN"
     VST3_CATEGORIES Fx Delay Distortion Reverb
 )
@@ -63,7 +63,12 @@ target_compile_definitions(OscilloGrain PUBLIC
     JUCE_USE_CURL=0
     JUCE_VST3_CAN_REPLACE_VST2=0
     JUCE_DISPLAY_SPLASH_SCREEN=0
+    JUCE_MODAL_LOOPS_PERMITTED=0
 )
+
+if(MSVC)
+    target_compile_options(OscilloGrain PRIVATE /utf-8 /bigobj)
+endif()
 
 target_link_libraries(OscilloGrain PRIVATE
     juce::juce_audio_utils
@@ -72,5 +77,4 @@ target_link_libraries(OscilloGrain PRIVATE
     PUBLIC
     juce::juce_recommended_config_flags
     juce::juce_recommended_lto_flags
-    juce::juce_recommended_warning_flags
 )
