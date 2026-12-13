@@ -47,6 +47,7 @@ public:
     void loadPresetByIndex(int combinedIndex);
     int getTotalPresetCount() const { return static_cast<int>(factoryPresets.size() + userPresets.size()); }
     int getActivePresetIndex() const { return activePresetIndex; }
+    juce::String getPresetNameSafe(int index) const;
     juce::String getActivePresetDisplayName() const;
 
     void saveUserPreset(const juce::String& name);
